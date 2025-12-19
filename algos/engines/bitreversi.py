@@ -1,6 +1,6 @@
-
 def rc_to_move(row, col):
     return 1 << (row * 8 + col)
+    
 def move_to_rc(move: int) -> tuple[int, int]:
     if move == 0:
         raise ValueError("Cannot convert move=0 to coordinates (no bit set).")

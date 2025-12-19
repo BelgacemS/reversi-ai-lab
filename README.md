@@ -1,6 +1,6 @@
 # Reversi AI Lab – Agents & Engines
 
-Compact Reversi (Othello) lab to test and compare approaches: bitboard/numpy engines, random agent, multi-armed bandits, basic MCTS, and advanced MCTS with heuristics and time budget. A minimal demo script replays scenarios in a few lines.
+Reversi (Othello) lab to test and compare approaches: bitboard/numpy engines, random agent, multi-armed bandits, basic MCTS, and advanced MCTS with heuristics and time budget. A minimal demo script replays scenarios in a few lines.
 
 ## Structure
 - `algos/engines/`
@@ -11,14 +11,14 @@ Compact Reversi (Othello) lab to test and compare approaches: bitboard/numpy eng
   - `agent_bandits.py`: multi-armed bandits (Random, Greedy, Epsilon-greedy, UCB).
   - `agent_mcts_simple.py`: basic MCTS.
   - `agent_mcts_avance.py`: advanced MCTS (dynamic heuristic, time budget). **Most complex.**
-- `demo_play.py`: minimal example to make two agents play a few moves.
+- `run_match.py`: minimal example to make two agents play a few moves.
 
 ## Requirements
 - Python 3.10+ (standard library only).
 
 ## Quick demo
 ```bash
-python demo_play.py
+python run_match.py
 ```
 Default: Black = AgentRandom, White = AgentMCTS advanced (bitboard engine), ~40 plies. Prints final score (black - white) and winner.
 
