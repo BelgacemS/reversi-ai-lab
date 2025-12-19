@@ -1,22 +1,22 @@
 """
-Démo minimale pour jouer quelques coups entre deux agents.
-Par défaut : moteur bitboard + AgentRandom vs AgentMCTS avancé
+Minimal demo to play a few moves between two agents.
+Default: bitboard engine + AgentRandom (Black) vs advanced MCTS agent (White).
 """
 
-from algos.engines.bitreversi import BitboardReversi
-from algos.agents.agent_random import AgentRandom
-from algos.agents.agent_mcts_avance import Agent as AgentMCTSAvance
+from reversi.engines.bitreversi import BitboardReversi
+from reversi.agents.agent_random import AgentRandom
+from reversi.agents.agent_mcts_avance import Agent as AgentMCTSAvance
 
 
 def play_n_moves(n=20):
     game = BitboardReversi()
     agents = {
-        1: AgentRandom(game.copy()),  # Noir
-        -1: AgentMCTSAvance(game.copy(), nb_simu=300),  # Blanc
+        1: AgentRandom(game.copy()),  # Black
+        -1: AgentMCTSAvance(game.copy(), nb_simu=300),  # White
     }
     agent_names = {
-        1: "AgentRandom (Noir)",
-        -1: "AgentMCTS avancé (Blanc)",
+        1: "AgentRandom (Black)",
+        -1: "Advanced MCTS agent (White)",
     }
     player = 1
     game.reset()
@@ -41,14 +41,13 @@ def play_n_moves(n=20):
 if __name__ == "__main__":
     score, final_game = play_n_moves(40)
     if score > 0:
-        winner = "Noir"
+        winner = "Black"
         margin = score
     elif score < 0:
-        winner = "Blanc"
+        winner = "White"
         margin = -score
     else:
-        winner = "Égalité"
+        winner = "Draw"
         margin = 0
-    print("Agents : Noir = AgentRandom | Blanc = AgentMCTS avancé")
-    print(f"Score final (noir - blanc) : {score}  |  Vainqueur : {winner} (écart {margin})")
-
+    print("Agents: Black = AgentRandom | White = Advanced MCTS agent")
+    print(f"Final score (black - white): {score} | Winner: {winner} (margin {margin})")

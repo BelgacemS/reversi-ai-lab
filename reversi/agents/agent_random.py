@@ -1,5 +1,5 @@
 import random
-from algos.engines.bitreversi import BitboardReversi
+from reversi.engines.bitreversi import BitboardReversi
 
 
 class AgentRandom:
