@@ -1,28 +1,38 @@
-# Reversi AI Lab – Agents & Engines
+# Reversi AI Lab
 
-Reversi (Othello) lab to test and compare approaches : bitboard/numpy engines, random agent, multi-armed bandits, basic MCTS, and advanced MCTS with heuristics and time budget. A minimal demo script replays scenarios in a few lines.
+Laboratoire Reversi (Othello) pour tester et comparer différentes approches : moteurs bitboard/numpy, agent aléatoire, bandits multi-bras, MCTS basique et MCTS avancé avec heuristiques et budget temps.
+Un script de démo rejoue des scénarios en quelques lignes.
 
 ## Structure
-- `reversi/engines/`
-  - `bitreversi.py`: bitboard engine.
-  - `reversi.py`: numpy engine.
-- `reversi/agents/`
-  - `agent_random.py`: random agent.
-  - `agent_bandits.py`: multi-armed bandits (Random, Greedy, Epsilon-greedy, UCB).
-  - `agent_mcts_simple.py`: basic MCTS.
-  - `agent_mcts_avance.py`: advanced MCTS (dynamic heuristic, time budget).
-- `run_match.py`: minimal example to make two agents play a few moves.
 
-## Requirements
-- Python 3.10+ (standard library only).
+```
+reversi/
+├── engines/
+│   ├── bitreversi.py        # Moteur bitboard
+│   └── reversi.py           # Moteur numpy
+├── agents/
+│   ├── agent_random.py      # Agent aléatoire
+│   ├── agent_bandits.py     # Bandits multi-bras (Random, Greedy, Epsilon-greedy, UCB)
+│   ├── agent_mcts_simple.py # MCTS basique
+│   └── agent_mcts_avance.py # MCTS avancé (heuristique dynamique, budget temps)
+run_match.py                 # Exemple minimal pour faire jouer deux agents
+```
 
-## Quick demo
+## Prérequis
+
+- Python 3.10+ (bibliothèque standard uniquement)
+
+## Démo rapide
+
 ```bash
 python run_match.py
 ```
-Default: Black = AgentRandom, White = AgentMCTS advanced (bitboard engine), ~40 plies. Prints final score (black - white) and winner.
 
-## Quick usage
+Par défaut : Noir = `AgentRandom`, Blanc = `AgentMCTS avancé` (moteur bitboard), ~40 coups.
+Affiche le score final (noir - blanc) et le gagnant.
+
+## Utilisation
+
 ```python
 from reversi.engines.bitreversi import BitboardReversi
 from reversi.agents.agent_mcts_avance import Agent as MCTSAvance
@@ -31,6 +41,7 @@ from reversi.agents.agent_random import AgentRandom
 game = BitboardReversi()
 agent_black = MCTSAvance(game.copy(), nb_simu=300)
 agent_white = AgentRandom(game.copy())
+
 move = agent_black.play(1)
+# agent.play(player) renvoie (row, col) ou (-1, -1) si aucun coup légal.
 ```
-`agent.play(player)` returns `(row, col)` or `(-1, -1)` if no legal move.
